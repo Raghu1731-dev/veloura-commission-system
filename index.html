@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#25152f">
+  <title>Veloura | Commission Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Veloura home">
+        <span class="brand-mark">V</span><span><b>veloura</b><small>COMMISSION INTELLIGENCE</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-link" data-page="agents"><span class="nav-icon">♙</span> Agents</button>
+        <button class="nav-link" data-page="structure"><span class="nav-icon">◇</span> Commission plans</button>
+        <button class="nav-link" data-page="calculate"><span class="nav-icon">∑</span> Calculator</button>
+        <button class="nav-link" data-page="payouts"><span class="nav-icon">⇧</span> Payouts</button>
+        <button class="nav-link" data-page="performance"><span class="nav-icon">↗</span> Performance</button>
+        <button class="nav-link" data-page="history"><span class="nav-icon">◷</span> History</button>
+        <button class="nav-link" data-page="reports"><span class="nav-icon">▤</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-orb">✦</span><b>Need a hand?</b><p>Your commission workspace, made simple.</p><button class="text-button" data-page="reports">Explore reports →</button></div>
+        <div class="profile-row"><div class="avatar">AD</div><div><b>Admin Desk</b><small>Administrator</small></div><button class="more-button" id="logoutBtn" title="Reset demo session">···</button></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="crumb">Overview</b></div>
+        <div class="top-actions">
+          <span class="date-chip" id="todayLabel"></span>
+          <button class="icon-button" id="themeBtn" title="Toggle theme">☾</button>
+          <button class="top-avatar" title="Admin profile">AD</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page active" id="page-dashboard">
+          <div class="page-heading">
+            <div><div class="eyebrow">MONDAY, MADE MORE MEANINGFUL</div><h1>Good evening, Admin <span class="wave">✦</span></h1><p>Here’s what’s happening across your agent network.</p></div>
+            <button class="btn btn-primary" data-page="calculate">＋ Calculate commission</button>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-top"><span>Total commissions</span><span class="metric-icon plum">₹</span></div><strong id="metricCommission">₹0</strong><small class="trend positive">↗ <span id="commissionTrend">12.8%</span> <em>vs last month</em></small><div class="mini-bars"><i style="height:34%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:68%"></i><i style="height:58%"></i><i style="height:84%"></i><i style="height:100%"></i></div></article>
+            <article class="metric-card"><div class="metric-top"><span>Active agents</span><span class="metric-icon rose">♙</span></div><strong id="metricAgents">0</strong><small class="metric-note"><b id="newAgents">0</b> registered in the network</small><div class="metric-foot"><span class="dot rose-dot"></span> Growing agent community</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Pending payouts</span><span class="metric-icon gold">◷</span></div><strong id="metricPending">₹0</strong><small class="metric-note"><b id="pendingCount">0</b> payouts awaiting action</small><div class="metric-foot"><span class="dot gold-dot"></span> Keep payouts on track</div></article>
+            <article class="metric-card"><div class="metric-top"><span>Policies sold</span><span class="metric-icon green">▧</span></div><strong id="metricPolicies">0</strong><small class="trend positive">↗ Consistent activity</small><div class="metric-foot"><span class="dot green-dot"></span> Across all agent tiers</div></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel chart-panel"><div class="panel-heading"><div><h3>Commission overview</h3><p>Commission earned over the last 6 months</p></div><span class="select-label">THIS YEAR ▾</span></div><div class="chart-legend"><span><i class="legend-dot"></i> Commission earned</span></div><div class="bar-chart" id="overviewChart"><div class="chart-y"><span>₹2L</span><span>₹1.5L</span><span>₹1L</span><span>₹50k</span><span>₹0</span></div><div class="chart-bars" id="chartBars"></div></div></article>
+            <article class="panel tier-panel"><div class="panel-heading"><div><h3>Agent distribution</h3><p>Network by commission tier</p></div><span class="more-button">···</span></div><div class="donut-wrap"><div class="donut" id="tierDonut"><div><b id="agentTotalDonut">0</b><small>Agents</small></div></div></div><div class="tier-legend" id="tierLegend"></div></article>
+          </div>
+          <div class="panel table-panel"><div class="panel-heading"><div><h3>Top performing agents</h3><p>Your highest earners this month</p></div><button class="text-button" data-page="performance">View leaderboard →</button></div><div class="table-scroll"><table><thead><tr><th>AGENT</th><th>TIER</th><th>POLICY SALES</th><th>COMMISSION</th><th>STATUS</th></tr></thead><tbody id="topAgentsBody"></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="page-agents">
+          <div class="page-heading"><div><div class="eyebrow">YOUR PEOPLE, YOUR PROGRESS</div><h1>Agent management</h1><p>Build your network and keep every agent detail in one place.</p></div><button class="btn btn-primary" id="addAgentBtn">＋ Add new agent</button></div>
+          <div class="toolbar"><div class="search-box">⌕ <input id="agentSearch" placeholder="Search agents by name or email"></div><select id="tierFilter"><option value="">All tiers</option><option>Platinum</option><option>Gold</option><option>Silver</option><option>Bronze</option><option>Starter</option></select><select id="statusFilter"><option value="">All statuses</option><option>Active</option><option>Inactive</option></select></div>
+          <div class="panel table-panel"><div class="panel-heading"><div><h3>All agents <span class="count-pill" id="agentCount">0</span></h3><p>Manage agent profiles and performance details.</p></div></div><div class="table-scroll"><table><thead><tr><th>AGENT</th><th>CONTACT</th><th>TIER</th><th>TOTAL SALES</th><th>COMMISSION</th><th>STATUS</th><th></th></tr></thead><tbody id="agentsBody"></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="page-structure">
+          <div class="page-heading"><div><div class="eyebrow">REWARD EVERY MILESTONE</div><h1>Commission plans</h1><p>Transparent commission rates for every stage of an agent’s journey.</p></div></div>
+          <div class="tier-cards" id="structureCards"></div>
+          <div class="panel info-panel"><div class="info-icon">✦</div><div><h3>How tier-based commission works</h3><p>Commission is calculated as a percentage of the policy premium. Select an agent tier in the calculator to apply its standard rate. Bonus percentages are additional and can be included when eligible.</p></div></div>
+          <div class="panel table-panel"><div class="panel-heading"><div><h3>Commission types</h3><p>Common earning categories used in the platform.</p></div></div><div class="type-grid"><div><b>01</b><strong>First year</strong><span>Commission on new policy premiums.</span></div><div><b>02</b><strong>Renewal</strong><span>Recurring commission from renewals.</span></div><div><b>03</b><strong>Bonus</strong><span>Additional reward for eligible sales.</span></div><div><b>04</b><strong>Performance</strong><span>Reward for achieving sales targets.</span></div></div></div>
+        </section>
+
+        <section class="page" id="page-calculate">
+          <div class="page-heading"><div><div class="eyebrow">A CLEARER WAY TO CALCULATE</div><h1>Commission calculator</h1><p>Estimate earnings instantly using the agent’s tier and policy premium.</p></div></div>
+          <div class="calculator-layout"><div class="panel calculator-panel"><div class="panel-heading"><div><h3>Commission details</h3><p>Enter policy information to calculate the amount.</p></div><span class="step-badge">01 / 02</span></div>
+            <form id="calcForm" class="form-grid"><label class="full">Select agent<select id="calcAgent" required></select></label><label>Policy ID<input id="policyId" placeholder="e.g. LIC-2026-104" required></label><label>Commission type<select id="commissionType"><option>First Year</option><option>Renewal</option><option>Bonus Commission</option><option>Performance Bonus</option><option>Tier Upgrade Bonus</option></select></label><label class="full">Premium amount (₹)<input id="premium" type="number" min="1" step="0.01" placeholder="Enter policy premium" required></label><label class="check-label full"><input type="checkbox" id="includeBonus"> Include tier bonus where applicable</label><button class="btn btn-primary full" type="submit">Calculate commission →</button></form>
+          </div><div class="panel result-panel"><div class="result-kicker">ESTIMATED COMMISSION</div><div class="result-amount" id="calcResult">₹0.00</div><div class="result-line"><span>Commission rate</span><b id="resultRate">—</b></div><div class="result-line"><span>Bonus rate</span><b id="resultBonus">—</b></div><div class="result-line"><span>Policy premium</span><b id="resultPremium">—</b></div><div class="result-divider"></div><p id="calcHint">Your calculation summary will appear here after you enter the policy details.</p><button class="btn btn-light full" id="saveCommissionBtn" disabled>Save to commission history</button></div></div>
+        </section>
+
+        <section class="page" id="page-payouts">
+          <div class="page-heading"><div><div class="eyebrow">MAKE EVERY PAYOUT COUNT</div><h1>Payout management</h1><p>Review, process and track commission payments.</p></div><button class="btn btn-primary" id="bulkPayoutBtn">Process pending payouts</button></div>
+          <div class="metric-grid compact"><article class="metric-card"><div class="metric-top"><span>Ready to pay</span><span class="metric-icon gold">₹</span></div><strong id="payoutReady">₹0</strong><small class="metric-note">Pending payout value</small></article><article class="metric-card"><div class="metric-top"><span>Paid this period</span><span class="metric-icon green">✓</span></div><strong id="payoutPaid">₹0</strong><small class="metric-note">Successfully completed</small></article><article class="metric-card"><div class="metric-top"><span>In processing</span><span class="metric-icon plum">↻</span></div><strong id="payoutProcessing">0</strong><small class="metric-note">Payments in progress</small></article></div>
+          <div class="toolbar"><div class="search-box">⌕ <input id="payoutSearch" placeholder="Search agent or reference"></div><select id="payoutStatusFilter"><option value="">All payment statuses</option><option>Pending</option><option>Processing</option><option>Paid</option><option>Failed</option><option>On Hold</option></select></div>
+          <div class="panel table-panel"><div class="panel-heading"><div><h3>Payout transactions</h3><p>Payment records across your agent network.</p></div></div><div class="table-scroll"><table><thead><tr><th>AGENT</th><th>REFERENCE</th><th>AMOUNT</th><th>DATE</th><th>METHOD</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="payoutsBody"></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="page-performance">
+          <div class="page-heading"><div><div class="eyebrow">CELEBRATE THE MOMENTUM</div><h1>Agent performance</h1><p>Recognise the people moving your business forward.</p></div><span class="select-label">ALL TIME</span></div>
+          <div class="performance-highlight"><div><span class="eyebrow">NETWORK LEADERBOARD</span><h2>Every effort adds up.</h2><p>Sales performance and earned commission, side by side.</p></div><div class="trophy">✧</div></div>
+          <div class="panel table-panel"><div class="panel-heading"><div><h3>Agent leaderboard</h3><p>Ranked by total policy sales.</p></div></div><div class="table-scroll"><table><thead><tr><th>RANK</th><th>AGENT</th><th>TIER</th><th>POLICY SALES</th><th>COMMISSION EARNED</th><th>PERFORMANCE</th></tr></thead><tbody id="leaderboardBody"></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="page-history">
+          <div class="page-heading"><div><div class="eyebrow">EVERY DETAIL, ACCOUNTED FOR</div><h1>Commission history</h1><p>A complete record of commissions calculated and saved.</p></div><button class="btn btn-secondary" id="historyExport">↓ Export CSV</button></div>
+          <div class="toolbar"><div class="search-box">⌕ <input id="historySearch" placeholder="Search by agent or policy ID"></div><select id="historyTypeFilter"><option value="">All commission types</option><option>First Year</option><option>Renewal</option><option>Bonus Commission</option><option>Performance Bonus</option><option>Tier Upgrade Bonus</option></select></div>
+          <div class="panel table-panel"><div class="panel-heading"><div><h3>Commission records</h3><p id="historyCount">0 records found</p></div></div><div class="table-scroll"><table><thead><tr><th>POLICY ID</th><th>AGENT</th><th>TYPE</th><th>PREMIUM</th><th>RATE</th><th>COMMISSION</th><th>DATE</th></tr></thead><tbody id="historyBody"></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="page-reports">
+          <div class="page-heading"><div><div class="eyebrow">INSIGHT THAT MOVES YOU FORWARD</div><h1>Reports & insights</h1><p>Download a snapshot of your commission operations.</p></div></div>
+          <div class="report-grid"><article class="report-card"><div class="report-icon">▤</div><h3>Commission report</h3><p>All commission records, premium values, rates and agent details.</p><button class="btn btn-secondary" id="commissionReportBtn">Download CSV ↓</button></article><article class="report-card"><div class="report-icon rose">♙</div><h3>Agent report</h3><p>Agent directory with tiers, sales, earned commission and status.</p><button class="btn btn-secondary" id="agentReportBtn">Download CSV ↓</button></article><article class="report-card"><div class="report-icon gold">₹</div><h3>Payout report</h3><p>Payment references, amounts, methods and payout status.</p><button class="btn btn-secondary" id="payoutReportBtn">Download CSV ↓</button></article></div>
+          <div class="panel info-panel"><div class="info-icon">i</div><div><h3>About this demo workspace</h3><p>This is a frontend-only internship project. Data is stored in your browser using localStorage; it is not connected to a real insurance company, bank, payment gateway or authentication server. Use sample data only.</p></div></div>
+        </section>
+      </div>
+      <footer class="footer"><span>© 2026 Veloura Commission Intelligence</span><span>Thoughtfully built for better visibility <b>✦</b></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="agentModal" aria-hidden="true"><div class="modal"><div class="modal-heading"><div><span class="eyebrow">AGENT PROFILE</span><h2 id="agentModalTitle">Add new agent</h2></div><button class="icon-button" id="closeModal">×</button></div><form id="agentForm" class="form-grid"><input type="hidden" id="editAgentId"><label class="full">Full name<input id="agentName" required placeholder="Enter agent name"></label><label>Email address<input id="agentEmail" type="email" required placeholder="name@example.com"></label><label>Phone number<input id="agentPhone" required placeholder="+91 98765 43210"></label><label>Commission tier<select id="agentTier"><option>Platinum</option><option>Gold</option><option>Silver</option><option>Bronze</option><option>Starter</option></select></label><label>Status<select id="agentStatus"><option>Active</option><option>Inactive</option></select></label><div class="modal-actions full"><button type="button" class="btn btn-light" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Save agent</button></div></form></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
